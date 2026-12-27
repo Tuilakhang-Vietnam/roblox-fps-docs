@@ -2,45 +2,318 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Roblox FPS Framework Documentation</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d16">
+    <title>Roblox FPS Framework</title>
 
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1/themes/prism-tomorrow.min.css">
+
+    <style>
+        :root {
+            --bg: #080d16;
+            --panel: rgba(17, 27, 43, 0.78);
+            --border: rgba(130, 170, 210, 0.13);
+            --accent: #36baff;
+            --text: #e4edf8;
+            --muted: #8394aa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background:
+                radial-gradient(ellipse at 80% 0%, #102943 0%, transparent 45%),
+                radial-gradient(ellipse at 0% 100%, #101e35 0%, transparent 40%),
+                var(--bg);
+            color: var(--text);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.15;
+            background-image:
+                linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+        }
+
+        .sidebar {
+            background: rgba(8, 15, 27, 0.78);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-right: 1px solid var(--border);
+            padding: 20px 15px;
+        }
+
+        .sidebar > h1 {
+            margin-bottom: 30px;
+        }
+
+        .sidebar > h1 a {
+            color: var(--accent) !important;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-nav {
+            color: var(--muted);
+        }
+
+        .sidebar-nav a {
+            color: #a9bad0 !important;
+            transition: .2s ease;
+            border-radius: 7px;
+            padding: 5px 10px;
+        }
+
+        .sidebar-nav a:hover {
+            color: var(--accent) !important;
+            background: rgba(54, 186, 255, .08);
+        }
+
+        .sidebar-nav li.active > a {
+            color: var(--accent) !important;
+            border-left: 2px solid var(--accent);
+            background: rgba(54, 186, 255, .08);
+        }
+
+        .content {
+            padding-top: 35px;
+        }
+
+        .markdown-section {
+            max-width: 950px;
+            color: var(--text);
+        }
+
+        .markdown-section h1,
+        .markdown-section h2,
+        .markdown-section h3,
+        .markdown-section h4 {
+            color: #f0f6ff;
+            font-weight: 750;
+            letter-spacing: -.4px;
+        }
+
+        .markdown-section h1 {
+            font-size: 2.5rem;
+        }
+
+        .markdown-section h2 {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+            margin-top: 45px;
+        }
+
+        .markdown-section p {
+            color: #aebed1;
+            line-height: 1.85;
+        }
+
+        .markdown-section a {
+            color: var(--accent);
+        }
+
+        .markdown-section strong {
+            color: #eaf5ff;
+        }
+
+        .markdown-section blockquote {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 10px;
+            padding: 12px 20px;
+            backdrop-filter: blur(15px);
+        }
+
+        .markdown-section table {
+            display: table;
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .markdown-section th {
+            background: #14243a;
+            color: var(--accent);
+        }
+
+        .markdown-section td {
+            background: rgba(15, 26, 42, .8);
+            color: #c4d2e2;
+        }
+
+        .markdown-section pre {
+            background: #0b1321 !important;
+            border: 1px solid rgba(54, 186, 255, .15);
+            border-radius: 12px;
+            padding: 22px !important;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .2);
+        }
+
+        .markdown-section code {
+            font-family: Consolas, monospace;
+        }
+
+        .markdown-section p code,
+        .markdown-section li code {
+            background: rgba(54, 186, 255, .1);
+            color: #65ceff;
+            padding: 3px 6px;
+            border-radius: 5px;
+        }
+
+        .search input {
+            background: rgba(20, 34, 53, .8) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 8px !important;
+            color: white !important;
+            padding: 10px !important;
+        }
+
+        .search .results-panel {
+            background: #111b2b;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .search .matching-post {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .app-nav {
+            background: rgba(8, 13, 22, .55);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            padding: 10px 30px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .app-nav a {
+            color: #aebed1 !important;
+        }
+
+        .markdown-section button,
+        .docsify-copy-code-button {
+            background: #142c43 !important;
+            color: var(--accent) !important;
+            border: 1px solid rgba(54, 186, 255, .2) !important;
+            border-radius: 7px !important;
+        }
+
+        .markdown-section hr {
+            border-color: var(--border);
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #263d55;
+            border-radius: 10px;
+        }
+
+        .boot-screen {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+            z-index: 9999;
+            color: var(--accent);
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .boot-loader {
+            width: 32px;
+            height: 32px;
+            border: 2px solid #20374e;
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin .8s linear infinite;
+            margin-bottom: 18px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding-top: 15px;
+            }
+
+            .markdown-section h1 {
+                font-size: 2rem;
+            }
+
+            .app-nav {
+                padding: 10px;
+            }
+        }
+    </style>
 </head>
 
 <body>
-    <div id="app">Loading documentation...</div>
+    <div id="app">
+        <div class="boot-screen">
+            <div class="boot-loader"></div>
+            INITIALIZING DOCUMENTATION
+        </div>
+    </div>
 
     <script>
         window.$docsify = {
-            name: 'Roblox Gun System',
+            name: 'ROBLOX FPS FRAMEWORK',
             repo: 'Tuilakhang-Vietnam/roblox-fps-docs',
-
             loadSidebar: true,
             subMaxLevel: 2,
-
+            auto2top: true,
+            notFoundPage: true,
             search: {
                 placeholder: 'Search documentation...',
                 noData: 'No results found!',
                 depth: 6
             },
-
             copyCode: {
-                buttonText: 'Copy',
-                successText: 'Copied!'
-            },
-
-            auto2top: true,
-            notFoundPage: true
+                buttonText: 'COPY',
+                successText: 'COPIED!'
+            }
         };
     </script>
+
     <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code@2"></script>
-    <script src="https://jsdelivr.net"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1/prism.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-lua.min.js"></script>
+
     <script>
-        Prism.languages.luau = Prism.languages.lua;
+        if (window.Prism && Prism.languages.lua) {
+            Prism.languages.luau = Prism.languages.lua;
+        }
     </script>
 </body>
 </html>
